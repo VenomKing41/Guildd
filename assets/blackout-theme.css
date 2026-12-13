@@ -1,0 +1,751 @@
+:root {
+  color-scheme: dark;
+  --bo-bg: #050507;
+  --bo-surface: #0f0f13;
+  --bo-surface-raised: #14141a;
+  --bo-inset: #0a0a0d;
+  --bo-border: rgba(255, 255, 255, .07);
+  --bo-border-strong: rgba(255, 255, 255, .12);
+  --bo-text: #f7f8f9;
+  --bo-muted: #b4b8c2;
+  --bo-subtle: #6e727e;
+  --bo-accent: #7c8fff;
+  --bo-accent-bright: #9baaff;
+  --bo-accent-soft: rgba(124, 143, 255, .12);
+  --bo-success: #4ade80;
+  --bo-danger: #f87171;
+  --bg: var(--bo-bg);
+  --card: var(--bo-surface);
+  --panel: var(--bo-surface);
+  --panel2: var(--bo-inset);
+  --line: var(--bo-border);
+  --line2: var(--bo-border-strong);
+  --text: var(--bo-text);
+  --dim: var(--bo-muted);
+  --muted: var(--bo-subtle);
+  --gold: var(--bo-accent-bright);
+  --gold2: var(--bo-accent-bright);
+  --bone: var(--bo-accent-bright);
+  --green: var(--bo-success);
+  --green2: #22c55e;
+  --cyan: var(--bo-accent-bright);
+  --blue: var(--bo-accent);
+  --violet: var(--bo-accent);
+  --red: var(--bo-danger);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.dashboard-page,
+body.admin-page,
+body.login-page,
+body.index-page {
+  color: var(--bo-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -.011em;
+  background:
+    radial-gradient(ellipse 54% 40% at 32% -12%, rgba(124, 143, 255, .1), transparent 70%),
+    radial-gradient(ellipse 32% 28% at 86% 84%, rgba(224, 184, 127, .045), transparent 70%),
+    linear-gradient(160deg, #050507, #0a0a0d 54%, #050507);
+}
+
+body.login-page {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+body.login-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, .022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, .022) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 68% at 50% 18%, #000, transparent 88%);
+  mask-image: radial-gradient(ellipse 88% 68% at 50% 18%, #000, transparent 88%);
+}
+
+body.dashboard-page::before,
+body.admin-page::before,
+body.index-page::before {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, .022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, .022) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 68% at 50% 18%, #000, transparent 88%);
+  mask-image: radial-gradient(ellipse 90% 68% at 50% 18%, #000, transparent 88%);
+}
+
+body.dashboard-page,
+body.admin-page,
+body.index-page {
+  isolation: isolate;
+}
+
+body.dashboard-page *,
+body.admin-page *,
+body.login-page *,
+body.index-page * {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.dashboard-page .topbar,
+body.dashboard-page .card:not(.guild-card),
+body.dashboard-page .guild-card,
+body.dashboard-page .buy-banner,
+body.dashboard-page .clan-hero,
+body.dashboard-page .clan-map-wrap,
+body.dashboard-page .glory-chart-card,
+body.dashboard-page .squad-toolbar,
+body.dashboard-page .modal,
+body.dashboard-page .notice-modal,
+body.dashboard-page .launch-modal-box,
+body.admin-page .topbar,
+body.admin-page .admin-nav,
+body.admin-page .stat-box,
+body.admin-page .card,
+body.admin-page .login-card,
+body.index-page .stat,
+body.index-page .panel,
+body.index-page .dialog,
+body.index-page .toast,
+body.login-page .card {
+  border: 1px solid var(--bo-border);
+  background: linear-gradient(180deg, #14141a, #0f0f13);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+}
+
+body.dashboard-page .topbar,
+body.admin-page .topbar,
+body.dashboard-page .card:not(.guild-card),
+body.dashboard-page .guild-card,
+body.dashboard-page .buy-banner,
+body.dashboard-page .clan-hero,
+body.dashboard-page .clan-map-wrap,
+body.dashboard-page .glory-chart-card,
+body.dashboard-page .squad-toolbar,
+body.admin-page .admin-nav,
+body.index-page .stat,
+body.index-page .panel,
+body.login-page .card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.dashboard-page .topbar {
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0 0 12px 12px;
+  background: rgba(10, 10, 13, .92);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .16);
+}
+
+body.dashboard-page .shell {
+  width: min(100% - 48px, 1180px);
+  max-width: 1180px;
+  padding-top: 24px;
+}
+
+body.admin-page .shell {
+  max-width: 1240px;
+}
+
+body.dashboard-page .card,
+body.dashboard-page .buy-banner,
+body.dashboard-page .clan-hero,
+body.dashboard-page .clan-map-wrap,
+body.dashboard-page .glory-chart-card,
+body.dashboard-page .squad-toolbar,
+body.admin-page .topbar,
+body.admin-page .admin-nav,
+body.admin-page .stat-box,
+body.admin-page .card,
+body.index-page .stat,
+body.index-page .panel,
+body.index-page .dialog,
+body.index-page .toast,
+body.login-page .card,
+body.admin-page .login-card {
+  border-radius: 12px;
+}
+
+body.dashboard-page .card:hover,
+body.dashboard-page .buy-banner:hover,
+body.admin-page .card:hover,
+body.admin-page .stat-box:hover,
+body.index-page .panel:hover,
+body.index-page .stat:hover {
+  border-color: var(--bo-border-strong);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .22);
+}
+
+body.dashboard-page .tb-brand,
+body.dashboard-page .card-title,
+body.dashboard-page .ch-title,
+body.dashboard-page .bb-title,
+body.admin-page .tb-name,
+body.admin-page .intro-title,
+body.admin-page .card-title,
+body.index-page .brand h1,
+body.index-page .panel-head h2,
+body.index-page .stat .value,
+body.index-page .gi-name,
+body.index-page .acc-name,
+body.login-page .brand-name {
+  color: var(--bo-text);
+  letter-spacing: -.02em;
+}
+
+body.dashboard-page .tb-brand,
+body.admin-page .tb-name,
+body.index-page .brand h1 {
+  font-weight: 650;
+}
+
+body.dashboard-page .tb-brand span,
+body.dashboard-page .tb-pill i,
+body.dashboard-page .card-ic,
+body.dashboard-page .field label i,
+body.dashboard-page .ch-subid b,
+body.dashboard-page .gcc-title i,
+body.dashboard-page .pro-mark,
+body.admin-page .intro-kicker,
+body.admin-page .admin-nav a i,
+body.admin-page .card-ic,
+body.admin-page .row-code,
+body.index-page .brand h1 span,
+body.index-page .panel-head h2 i,
+body.index-page .gi-id,
+body.index-page .acc-sub,
+body.index-page .stat .value.gold,
+body.index-page .stat .value.green,
+body.index-page .stat .value.cyan,
+body.login-page .brand-sub {
+  color: var(--bo-accent-bright);
+}
+
+body.dashboard-page .tb-pill,
+body.dashboard-page .pro-badge,
+body.dashboard-page .gh-badge,
+body.dashboard-page .card-ic,
+body.dashboard-page .bb-ic,
+body.dashboard-page .ch-sync-btn,
+body.admin-page .role-badge,
+body.admin-page .admin-nav a i {
+  color: var(--bo-accent-bright);
+  border-color: rgba(124, 143, 255, .2);
+  background: var(--bo-accent-soft);
+  box-shadow: none;
+}
+
+body.dashboard-page .launch-steps,
+body.dashboard-page .launch-footer,
+body.dashboard-page .map-clan-box,
+body.dashboard-page .map-grp-node,
+body.dashboard-page .gcc-kpi,
+body.dashboard-page .gcc-bar-track,
+body.index-page .gi-card,
+body.index-page .account,
+body.index-page .ckpi,
+body.index-page .chart-svg-box {
+  border-color: var(--bo-border);
+  background: var(--bo-inset);
+}
+
+body.dashboard-page .launch-step.current span,
+body.dashboard-page .tb-avatar {
+  color: #061116;
+  background: var(--bo-accent);
+  border-color: var(--bo-accent);
+  box-shadow: none;
+}
+
+body.dashboard-page .launch-footer .lf-cost {
+  color: var(--bo-accent-bright);
+  background: var(--bo-accent-soft);
+  border-color: rgba(124, 143, 255, .22);
+}
+
+body.dashboard-page .nav {
+  background: #101821;
+  border-color: var(--bo-border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, .2);
+}
+
+body.dashboard-page .nav-btn,
+body.dashboard-page .sq-chip,
+body.dashboard-page .sq-mini-btn,
+body.dashboard-page .ch-sync-btn,
+body.dashboard-page .gh-r .ref,
+body.admin-page button,
+body.admin-page a.btn,
+body.index-page .btn,
+body.index-page .ftab,
+body.login-page .tabs .tab {
+  color: var(--bo-muted);
+  border-color: var(--bo-border-strong);
+  background: var(--bo-surface-raised);
+  box-shadow: none;
+}
+
+body.dashboard-page .nav-btn:hover,
+body.dashboard-page .sq-chip:hover,
+body.dashboard-page .sq-mini-btn:hover,
+body.dashboard-page .gh-r .ref:hover,
+body.admin-page button:hover:not(:disabled),
+body.admin-page a.btn:hover,
+body.index-page .btn:hover,
+body.index-page .ftab:hover {
+  color: var(--bo-text);
+  border-color: rgba(124, 143, 255, .4);
+  background: rgba(124, 143, 255, .08);
+}
+
+body.dashboard-page .nav-btn.active,
+body.dashboard-page .sq-chip.active,
+body.index-page .ftab.active,
+body.admin-page .admin-nav a.active,
+body.admin-page .admin-nav a:hover {
+  color: var(--bo-accent-bright);
+  border-color: rgba(124, 143, 255, .24);
+  background: rgba(124, 143, 255, .1);
+  box-shadow: none;
+}
+
+body.dashboard-page .launch-btn,
+body.dashboard-page .ch-pill,
+body.admin-page .btn-gold,
+body.admin-page .adm-chip-btn.active,
+body.admin-page .lg-btn,
+body.index-page .btn.primary,
+body.login-page form .btn#submit-btn,
+body.login-page .tabs .tab.active {
+  color: #061116 !important;
+  background: linear-gradient(180deg, #8898ff, #6679f0) !important;
+  border: 1px solid rgba(124, 143, 255, .5) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 14px rgba(124, 143, 255, .24);
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.dashboard-page .launch-btn:hover:not(:disabled),
+body.admin-page .btn-gold:hover,
+body.admin-page .lg-btn:hover:not(:disabled),
+body.index-page .btn.primary:hover,
+body.login-page form .btn#submit-btn:hover {
+  filter: brightness(1.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 8px 20px rgba(124, 143, 255, .3);
+  transform: translateY(-1px);
+}
+
+body.dashboard-page input,
+body.dashboard-page select,
+body.admin-page input,
+body.admin-page textarea,
+body.index-page input,
+body.login-page input {
+  color: var(--bo-text);
+  background-color: rgba(5, 5, 7, .55);
+  border-color: var(--bo-border-strong);
+  color-scheme: dark;
+}
+
+body.dashboard-page input::placeholder,
+body.admin-page input::placeholder,
+body.admin-page textarea::placeholder,
+body.index-page input::placeholder,
+body.login-page input::placeholder {
+  color: var(--bo-subtle);
+}
+
+body.dashboard-page .field input:focus,
+body.dashboard-page .field select:focus,
+body.dashboard-page .sq-search:focus,
+body.admin-page .field input:focus,
+body.admin-page .field textarea:focus,
+body.admin-page .admin-search:focus,
+body.admin-page .lg-field input:focus,
+body.index-page .search:focus,
+body.index-page .field input:focus,
+body.login-page .field input:focus {
+  border-color: var(--bo-accent);
+  box-shadow: 0 0 0 3px rgba(124, 143, 255, .14);
+}
+
+body.dashboard-page .tb-logo,
+body.dashboard-page .ch-avatar,
+body.index-page .logo,
+body.index-page .gi-av,
+body.admin-page .tb-ic,
+body.admin-page .lg-ic,
+body.login-page .logo-box {
+  border-color: var(--bo-border-strong);
+  background: var(--bo-bg);
+  box-shadow: none;
+}
+
+body.dashboard-page .avatar-menu,
+body.index-page .toast {
+  border-color: var(--bo-border-strong);
+  background: var(--bo-surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+}
+
+body.dashboard-page .launch-caption,
+body.dashboard-page .ch-slogan,
+body.dashboard-page .ch-rstat .l,
+body.dashboard-page .ch-subid,
+body.dashboard-page .bb-sub,
+body.dashboard-page .launch-footer .lf-note,
+body.admin-page .tb-sub,
+body.admin-page .intro-copy,
+body.admin-page .row-meta,
+body.admin-page .user-meta,
+body.index-page .brand p,
+body.index-page .stat .hint,
+body.index-page .gi-meta,
+body.index-page .acc-id,
+body.login-page .foot,
+body.login-page .err {
+  color: var(--bo-muted);
+}
+
+body.admin-page .card-head,
+body.index-page .panel-head,
+body.login-page .foot {
+  border-color: var(--bo-border);
+}
+
+body.admin-page .row,
+body.admin-page .adm-log-row,
+body.admin-page .preset-chip,
+body.admin-page .adm-sm,
+body.admin-page .adm-chip-btn,
+body.index-page .gi-card,
+body.index-page .account {
+  border-color: var(--bo-border);
+  background-color: var(--bo-inset);
+}
+
+body.admin-page button.adm-chip-btn.gold,
+body.admin-page button.adm-sm.gold,
+body.admin-page button.preset-chip,
+body.admin-page .copy {
+  color: var(--bo-accent-bright);
+  background: var(--bo-accent-soft);
+  border-color: rgba(124, 143, 255, .22);
+}
+
+body.admin-page .owner-card {
+  border-color: rgba(75, 196, 154, .28) !important;
+}
+
+body.admin-page .btn-danger,
+body.index-page .btn.danger {
+  color: #ed9696;
+}
+
+body.admin-page .stat-box .val {
+  background: linear-gradient(100deg, #e7edf3, #78d7df);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+body.admin-page .intro-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(30px, 3.2vw, 38px);
+  font-weight: 400;
+  letter-spacing: -.015em;
+}
+
+body.index-page .wrap {
+  max-width: 1240px;
+  padding: 24px 24px 56px;
+}
+
+body.index-page .top {
+  padding: 18px 0;
+  border-color: var(--bo-border);
+}
+
+body.index-page .brand h1 {
+  font-size: 19px;
+  font-weight: 650;
+}
+
+body.index-page .brand h1 span {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.15em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+body.index-page .brand p {
+  color: var(--bo-muted);
+}
+
+body.index-page .stat {
+  padding: 18px;
+}
+
+body.index-page .stat .label,
+body.index-page .gi-glory-lbl,
+body.index-page .gi-num .k {
+  color: var(--bo-muted);
+  letter-spacing: .06em;
+  font-weight: 600;
+}
+
+body.index-page .stat .value {
+  color: var(--bo-text);
+  font-size: 24px;
+  font-weight: 650;
+}
+
+body.index-page .panel-head h2 {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.index-page .panel.gold-edge {
+  border-color: var(--bo-border);
+}
+
+body.index-page .live-pill {
+  color: var(--bo-success);
+  background: rgba(74, 222, 128, .08);
+  border-color: rgba(74, 222, 128, .18);
+}
+
+body.index-page .pill.match {
+  color: var(--bo-accent-bright);
+  background: var(--bo-accent-soft);
+  border-color: rgba(124, 143, 255, .22);
+}
+
+body.index-page .bar span {
+  background: var(--bo-accent);
+}
+
+body.login-page {
+  background:
+    radial-gradient(ellipse 54% 42% at 50% 8%, rgba(124, 143, 255, .13), transparent 72%),
+    radial-gradient(ellipse 36% 30% at 88% 90%, rgba(224, 184, 127, .05), transparent 72%),
+    var(--bo-bg);
+}
+
+body.login-page .card {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 440px);
+  padding: 38px 36px 32px;
+  border: 1px solid var(--bo-border);
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(20, 20, 26, .97), rgba(10, 10, 13, .98)) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .42), 0 0 54px -34px rgba(124, 143, 255, .42);
+}
+
+body.login-page .card::before,
+body.admin-page .login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bo-accent), transparent);
+}
+
+body.login-page .logo-row {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+body.login-page .logo-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  box-shadow: 0 0 0 4px rgba(124, 143, 255, .07), 0 8px 26px rgba(0, 0, 0, .3);
+}
+
+body.login-page .brand-name {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+body.login-page .brand-sub {
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+
+body.login-page .tabs {
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--bo-border);
+  border-radius: 9px;
+  background: var(--bo-bg);
+}
+
+body.login-page .tabs .tab {
+  min-height: 40px;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.login-page .tabs .tab.active {
+  color: #061116 !important;
+}
+
+body.login-page .field input {
+  min-height: 46px;
+  border: 1px solid var(--bo-border-strong);
+  border-radius: 8px;
+  background: var(--bo-bg);
+  font-size: 14px;
+}
+
+body.login-page .field i {
+  color: var(--bo-subtle);
+}
+
+body.login-page form .btn#submit-btn {
+  min-height: 46px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+body.login-page :focus-visible,
+body.admin-page :focus-visible,
+body.dashboard-page :focus-visible,
+body.index-page :focus-visible {
+  outline: 2px solid var(--bo-accent-bright);
+  outline-offset: 3px;
+}
+
+body.login-page .foot {
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+body.admin-page #login-screen {
+  background: rgba(11, 17, 24, .96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+body.admin-page .login-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 36px 34px 28px;
+}
+
+body.admin-page .lg-head {
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+body.admin-page .lg-title {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+body.admin-page .lg-sub {
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+
+body.admin-page .lg-ic {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+}
+
+body.admin-page .lg-field input {
+  border-radius: 8px;
+  background: var(--bo-bg);
+  font-family: Inter, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+body.admin-page .lg-btn {
+  height: 46px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+@media (max-width: 768px) {
+  body.dashboard-page,
+  body.admin-page,
+  body.login-page,
+  body.index-page {
+    background-attachment: scroll;
+  }
+
+  body.dashboard-page .shell {
+    width: min(100% - 28px, 1180px);
+    padding-top: 16px;
+  }
+
+  body.index-page .wrap {
+    padding: 16px 14px 42px;
+  }
+}
+
+@media (max-width: 540px) {
+  body.login-page .card,
+  body.admin-page .login-card {
+    padding: 30px 24px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.dashboard-page *,
+  body.admin-page *,
+  body.login-page *,
+  body.index-page *,
+  body.dashboard-page *::before,
+  body.admin-page *::before,
+  body.login-page *::before,
+  body.index-page *::before {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
